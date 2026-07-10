@@ -1,5 +1,8 @@
 import React from 'react';
 import '../style/Footer.css';
+import { FaMapMarkerAlt } from "react-icons/fa";
+import { IoCall,IoMail  } from "react-icons/io5";
+import { TbClockHour4Filled } from "react-icons/tb";
 
 const Footer = () => {
   return (
@@ -16,7 +19,7 @@ const Footer = () => {
               Location d'engins de travaux publics, construction et travaux publics au Cameroun.
             </p>
             <p className="footer-address">
-              📍 Denver, Douala – Cameroun
+              <FaMapMarkerAlt /> Denver, Douala – Cameroun
             </p>
           </div>
 
@@ -36,9 +39,10 @@ const Footer = () => {
           <div className="footer-col">
             <h3>Contact</h3>
             <ul className="footer-contact">
-              <li>📞 +237 X XX XX XX</li>
-              <li>✉️ contact@beverlyhillsconstruction.cm</li>
-              <li>🕒 Lun – Sam : 8h – 17h30</li>
+              <li><IoCall /> +237 6 51 61 24 51 | 6 50 08 07 21</li>
+              <li><IoMail  />contact@beverlyhillsconstruction.com</li>
+              <li><TbClockHour4Filled /> Lundi-Vendredi: 8h-17h</li>
+              <p>Samedi: 8h-14h</p>
             </ul>
           </div>
 

@@ -27,7 +27,16 @@ const APropos = () => {
           <h2>À propos de nous</h2>
           <div className="separator"></div>
           <p className="a-propos-description">
-            Beverly Hills Construction est une entreprise camerounaise de BTP basée à Denver à Douala spécialisée dans la location d engins de travaux publics la construction et les travaux publics
+           Beverly Hills Construction est une entreprise de BTP basée à Denver,
+à Douala-Cameroun et à Batié; spécialisée dans la location d’engins de travaux
+publics, notre parc comprend des bulldozers des pelles hydrauliques
+des compacteurs des niveleuses des camions bennes et des
+tractopelles disponibles à la journée ou au mois avec ou sans opérateur.
+
+Nous intervenons sur tout le Cameroun pour vos
+terrassements vos routes et vos chantiers de construction,
+notre priorité est de vous fournir des engins fiables pour des
+travaux propres et dans les délais.
           </p>
           <div className="a-propos-grid">
             <div className="a-propos-card">

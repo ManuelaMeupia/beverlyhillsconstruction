@@ -25,29 +25,25 @@
   padding: 0 24px;
 }
 
-/* Logo */
-.navbar-logo {
+/* ============================================
+   LOGO
+   ============================================ */
+
+.navbar-logo a {
   display: flex;
-  flex-direction: column;
-  cursor: pointer;
+  align-items: center;
 }
 
-.logo-beverly {
-  font-size: 1.3rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #11203f;
-  line-height: 1.2;
+.navbar-logo img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
 }
 
-.logo-construction {
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 2px;
-  color: #f17e37;
-}
+/* ============================================
+   MENU DESKTOP
+   ============================================ */
 
-/* Menu desktop */
 .nav-menu {
   display: flex;
   list-style: none;
@@ -63,18 +59,61 @@
   color: #11203f;
   text-decoration: none;
   font-size: 1rem;
-  font-weight: 600;
-  transition: color 0.3s ease;
+  font-weight: 500;
+  transition: all 0.3s ease;
   padding: 8px 0;
+  position: relative;
 }
 
-.nav-link:hover {
-  color: #f17e37;
+/* Effet de soulignement */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2.5px;
+  background-color: #f17e37;
+  transition: width 0.3s ease;
 }
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Style actif */
+.nav-link.active {
+  color: #f17e37;
+  font-weight: 700;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Indicateur actif (petit point) */
+.nav-indicator {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: #f17e37;
+  border-radius: 50%;
+  margin-left: 6px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ============================================
+   BOUTON CONTACT
+   ============================================ */
 
 .contact-btn {
   background-color: #f17e37;
-  color: #ffffff;
+  color: #ffffff !important;
   padding: 10px 24px;
   border-radius: 40px;
   font-weight: 600;
@@ -83,10 +122,22 @@
 
 .contact-btn:hover {
   background-color: #11203f;
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
-/* Menu Burger */
+.contact-btn::after {
+  display: none;
+}
+
+.contact-btn.active {
+  background-color: #11203f;
+  color: #ffffff !important;
+}
+
+/* ============================================
+   MENU BURGER (mobile)
+   ============================================ */
+
 .menu-icon {
   display: none;
   flex-direction: column;
@@ -114,10 +165,17 @@
   transform: rotate(-45deg) translate(6px, -7px);
 }
 
-/* Responsive mobile */
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
 @media screen and (max-width: 768px) {
   .navbar {
     height: 80px;
+  }
+
+  .navbar-logo img {
+    height: 45px;
   }
 
   .menu-icon {
@@ -150,10 +208,23 @@
   }
 
   .nav-link {
-    display: block;
-    padding: 12px 0;
+    display: inline-block;
+    padding: 8px 0;
     font-size: 1.1rem;
     color: #11203f;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-link.active {
+    color: #f17e37;
+    font-weight: 700;
+  }
+
+  .nav-indicator {
+    display: none;
   }
 
   .contact-btn {
@@ -161,49 +232,14 @@
     width: auto;
     margin-top: 10px;
   }
-
-  .navbar-logo {
-    align-items: flex-start;
-  }
-
-  .logo-beverly {
-    font-size: 1rem;
-  }
-
-  .logo-construction {
-    font-size: 0.75rem;
-  }
 }
 
-/* Petit mobile */
 @media screen and (max-width: 480px) {
   .navbar-container {
     padding: 0 16px;
   }
 
-  .logo-beverly {
-    font-size: 0.85rem;
-  }
-
-  .logo-construction {
-    font-size: 0.65rem;
-  }
-}
-
-.navbar-logo a {
-  display: flex;
-  align-items: center;
-}
-
-.navbar-logo img {
-  height: 80px;
-  width: auto;
-  object-fit: contain;
-}
-
-/* Sur mobile un peu plus petit */
-@media screen and (max-width: 768px) {
   .navbar-logo img {
-    height: 45px;
+    height: 40px;
   }
 }

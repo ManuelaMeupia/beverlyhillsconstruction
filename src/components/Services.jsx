@@ -1,10 +1,16 @@
 import React, { useEffect, useState } from 'react';
-// import { FaBulldozer, FaHardHat, FaHome, FaTrophy, FaUsers, FaClock } from 'react-icons/fa';
-// import { MdConstruction, MdRoad } from 'react-icons/md';
+import { IoIosLock } from "react-icons/io";
+import { GiTrophyCup, GiBulldozer } from "react-icons/gi";
+import { FaHandshakeSimple } from "react-icons/fa6";
+import { FaUsers, FaClock, FaTrophy, FaRoad } from 'react-icons/fa';
+import { MdConstruction } from 'react-icons/md';
+
 import '../style/Services.css';
 
 const Services = () => {
   const [isVisible, setIsVisible] = useState(false);
+  // const [hoveredCard, setHoveredCard] = useState(null); 
+  const [setHoveredCard] = useState(null); 
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,7 +29,7 @@ const Services = () => {
   }, []);
 
   return (
-    <section id="services" className="services-section">   {/* <-- AJOUTE L'ID ICI */}
+    <section id="services" className="services-section">
       <div className="container">
         {/* En-tête */}
         <div className={`section-header ${isVisible ? 'fade-in-up' : 'opacity-0'}`}>
@@ -37,28 +43,28 @@ const Services = () => {
         <div className={`services-stats ${isVisible ? 'fade-in-up delay-1' : 'opacity-0'}`}>
           <div className="stat-item">
             <div className="stat-icon">
-              {/* <FaTrophy /> */}
-              </div>
-            <div className="stat-number">2+</div>
+              <FaTrophy />
+            </div>
+            <div className="stat-number">1+</div>
             <div className="stat-label">Années d'expérience</div>
           </div>
           <div className="stat-item">
             <div className="stat-icon">
-              {/* <FaBulldozer /> */}
+              <GiBulldozer />
             </div>
             <div className="stat-number">15+</div>
             <div className="stat-label">Engins disponibles</div>
           </div>
           <div className="stat-item">
             <div className="stat-icon">
-              {/* <FaUsers /> */}
+              <FaUsers />
             </div>
             <div className="stat-number">50+</div>
             <div className="stat-label">Clients satisfaits</div>
           </div>
           <div className="stat-item">
             <div className="stat-icon">
-              {/* <FaClock /> */}
+              <FaClock />
             </div>
             <div className="stat-number">24/7</div>
             <div className="stat-label">Intervention rapide</div>
@@ -67,14 +73,18 @@ const Services = () => {
 
         {/* Grille des services */}
         <div className="services-grid">
-          <div className={`service-card ${isVisible ? 'fade-in-up delay-2' : 'opacity-0'}`}>
+          <div 
+            className={`service-card ${isVisible ? 'fade-in-up delay-2' : 'opacity-0'}`}
+            onMouseEnter={() => setHoveredCard(1)}
+            onMouseLeave={() => setHoveredCard(null)}
+          >
             <div className="service-image">
               <img 
-                src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                src="/img/engins.jpg" 
                 alt="Location d'engins"
               />
               <div className="service-overlay">
-                {/* <FaBulldozer className="service-icon" /> */}
+                <GiBulldozer className="service-icon" />
               </div>
             </div>
             <div className="service-content">
@@ -89,14 +99,18 @@ const Services = () => {
             </div>
           </div>
 
-          <div className={`service-card ${isVisible ? 'fade-in-up delay-3' : 'opacity-0'}`}>
+          <div 
+            className={`service-card ${isVisible ? 'fade-in-up delay-3' : 'opacity-0'}`}
+            onMouseEnter={() => setHoveredCard(2)}
+            onMouseLeave={() => setHoveredCard(null)}
+          >
             <div className="service-image">
               <img 
-                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                src="/img/tp.jpg" 
                 alt="Travaux publics"
               />
               <div className="service-overlay">
-                {/* <MdRoad className="service-icon" /> */}
+                <FaRoad className="service-icon" />
               </div>
             </div>
             <div className="service-content">
@@ -111,14 +125,18 @@ const Services = () => {
             </div>
           </div>
 
-          <div className={`service-card ${isVisible ? 'fade-in-up delay-4' : 'opacity-0'}`}>
+          <div 
+            className={`service-card ${isVisible ? 'fade-in-up delay-4' : 'opacity-0'}`}
+            onMouseEnter={() => setHoveredCard(3)}
+            onMouseLeave={() => setHoveredCard(null)}
+          >
             <div className="service-image">
               <img 
-                src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                src="/img/construction.jpg" 
                 alt="Construction"
               />
               <div className="service-overlay">
-                {/* <MdConstruction className="service-icon" /> */}
+                <MdConstruction className="service-icon" />
               </div>
             </div>
             <div className="service-content">
@@ -137,13 +155,19 @@ const Services = () => {
         {/* Bandeau de confiance */}
         <div className={`services-trust ${isVisible ? 'fade-in-up delay-5' : 'opacity-0'}`}>
           <p>
-            <span className="trust-icon">🔒</span>
+            <span className="trust-icon">
+              <IoIosLock />
+            </span>
             Devis gratuit et sans engagement 
             <span className="trust-separator">|</span>
-            <span className="trust-icon">🏆</span>
+            <span className="trust-icon">
+              <GiTrophyCup />
+            </span>
             Garantie décennale 
             <span className="trust-separator">|</span>
-            <span className="trust-icon">🤝</span>
+            <span className="trust-icon">
+              <FaHandshakeSimple />
+            </span>
             Transparence totale
           </p>
         </div>

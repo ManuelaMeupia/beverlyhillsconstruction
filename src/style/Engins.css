@@ -2,104 +2,367 @@
    SECTION ENGINS
    ============================================ */
 
-.engins {
+.engins-section {
   padding: 80px 0;
-  background-color: #f8f9fa;
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+  scroll-margin-top: 100px;
 }
+
+/* ============================================
+   EN-TÊTE
+   ============================================ */
+
+.section-tag {
+  display: inline-block;
+  background-color: #f17e37;
+  color: #ffffff;
+  padding: 6px 20px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #11203f;
+  margin-bottom: 16px;
+}
+
+.section-header p {
+  font-size: 1.1rem;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.separator {
+  width: 60px;
+  height: 3px;
+  background-color: #f17e37;
+  margin: 0 auto 20px auto;
+}
+
+/* ============================================
+   GRILLE DES ENGINS
+   ============================================ */
 
 .engins-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 32px;
   margin-bottom: 48px;
 }
 
 .engin-card {
   background-color: #ffffff;
-  padding: 32px 20px;
-  text-align: center;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: all 0.4s ease;
   border: 1px solid #eef2f6;
 }
 
 .engin-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
   border-color: #f17e37;
 }
 
-.engin-icon {
-  font-size: 2.5rem;
-  margin-bottom: 16px;
+/* ============================================
+   IMAGE DE L'ENGIN
+   ============================================ */
+
+.engin-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
 }
 
-.engin-card h3 {
-  font-size: 1.3rem;
+.engin-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.engin-card:hover .engin-image img {
+  transform: scale(1.05);
+}
+
+.engin-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(17, 32, 63, 0.7) 0%, rgba(17, 32, 63, 0.3) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.engin-icon {
+  font-size: 4rem;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+/* ============================================
+   CONTENU DE L'ENGIN
+   ============================================ */
+
+.engin-content {
+  padding: 24px 24px 28px;
+}
+
+.engin-content h3 {
+  font-size: 1.4rem;
   font-weight: 700;
   color: #11203f;
+  margin-bottom: 4px;
+}
+
+.engin-modele {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f17e37;
   margin-bottom: 12px;
 }
 
-.engin-card p {
-  color: #666;
+.engin-description {
+  color: #555;
+  line-height: 1.6;
   font-size: 0.95rem;
-  line-height: 1.5;
+  margin-bottom: 16px;
 }
+
+.engin-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.feature-tag {
+  background-color: #f8f9fa;
+  color: #11203f;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid #eef2f6;
+}
+
+.engin-btn {
+  display: inline-block;
+  padding: 10px 28px;
+  background-color: #f17e37;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.engin-btn:hover {
+  background-color: #11203f;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   INFORMATIONS COMPLÉMENTAIRES
+   ============================================ */
 
 .engins-info {
-  text-align: center;
   background-color: #11203f;
-  padding: 32px;
+  padding: 32px 40px;
   border-radius: 16px;
   color: #ffffff;
+  box-shadow: 0 8px 30px rgba(17, 32, 63, 0.15);
 }
 
-.engins-info p {
-  margin-bottom: 8px;
-  font-size: 1rem;
+.engins-info-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
 }
 
-.engins-info p:last-child {
-  margin-bottom: 0;
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-/* Responsive */
+.info-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.info-item p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+.opacity-0 {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+.delay-2 {
+  animation-delay: 0.15s;
+}
+.delay-3 {
+  animation-delay: 0.2s;
+}
+.delay-4 {
+  animation-delay: 0.25s;
+}
+.delay-5 {
+  animation-delay: 0.3s;
+}
+.delay-6 {
+  animation-delay: 0.35s;
+}
+.delay-7 {
+  animation-delay: 0.4s;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media screen and (max-width: 992px) {
+  .engins-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+}
+
 @media screen and (max-width: 768px) {
-  .engins {
+  .engins-section {
     padding: 50px 0;
   }
 
-  .engins-grid {
-    gap: 16px;
+  .section-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .section-header p {
+    font-size: 0.95rem;
     padding: 0 16px;
   }
 
-  .engin-card {
-    padding: 20px 16px;
+  .engins-grid {
+    padding: 0 16px;
   }
 
-  .engin-card h3 {
-    font-size: 1.1rem;
+  .engin-image {
+    height: 160px;
+  }
+
+  .engin-content {
+    padding: 16px 16px 20px;
+  }
+
+  .engin-content h3 {
+    font-size: 1.2rem;
   }
 
   .engins-info {
-    padding: 20px;
     margin: 0 16px;
+    padding: 24px 20px;
   }
 
-  .engins-info p {
+  .engins-info-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .info-item p {
     font-size: 0.9rem;
   }
 }
 
 @media screen and (max-width: 480px) {
-  .engin-card {
-    padding: 16px 12px;
+  .engins-grid {
+    padding: 0 12px;
   }
 
-  .engin-icon {
-    font-size: 2rem;
+  .engin-image {
+    height: 140px;
+  }
+
+  .engin-content {
+    padding: 14px 14px 18px;
+  }
+
+  .engin-content h3 {
+    font-size: 1.1rem;
+  }
+
+  .engin-description {
+    font-size: 0.85rem;
+  }
+
+  .engin-features {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .feature-tag {
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  .engin-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .engins-info {
+    padding: 20px 16px;
+    margin: 0 12px;
+  }
+
+  .info-icon {
+    font-size: 1.5rem;
+  }
+
+  .info-item p {
+    font-size: 0.85rem;
   }
 }

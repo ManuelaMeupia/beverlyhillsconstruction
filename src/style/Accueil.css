@@ -3,7 +3,7 @@
    ============================================ */
 
 .hero {
-  background-image: url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+  background-image: url('../../public/img/bcg.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
