@@ -112,23 +112,6 @@ const Contact = () => {
             </button>
           </form>
         </div>
-
-        {/* Google Maps */}
-        {/* <div className={`contact-map ${isVisible ? 'fade-in-up delay-2' : 'opacity-0'}`}>
-          <h3>Retrouvez-nous</h3>
-          <div className="map-container">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15916.876543210!2d9.685354!3d4.051234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1060f6df09c7c0dd%3A0x8c3fe55b5ede4c28!2sDenver%2C%20Douala!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Carte Beverly Hills Construction"
-            ></iframe>
-          </div>
-        </div> */}
       </div>
     </section>
   );

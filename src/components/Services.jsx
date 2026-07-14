@@ -9,8 +9,12 @@ import '../style/Services.css';
 
 const Services = () => {
   const [isVisible, setIsVisible] = useState(false);
-  // const [hoveredCard, setHoveredCard] = useState(null); 
-  const [setHoveredCard] = useState(null); 
+  const [hoveredCard, setHoveredCard] = useState(null);
+
+  // Affiche dans la console la carte survolée
+  useEffect(() => {
+    console.log('Carte survolée :', hoveredCard);
+  }, [hoveredCard]);
 
   useEffect(() => {
     const handleScroll = () => {
